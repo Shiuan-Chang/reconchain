@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: reconchain
+
+  config:
+    import: "optional:file:.env[.properties]"
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/reconchain
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+    show-sql: true
+
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
